@@ -1,0 +1,131 @@
+# 会员管理系统 SaaS版 - 部署指南
+
+## 功能特点
+
+- ✅ 团队协作：多人同时在线使用
+- ✅ 响应式设计：支持电脑浏览器、手机浏览器、企业微信内访问
+- ✅ 用户登录：支持多用户登录管理
+- ✅ 数据持久化：SQLite数据库存储
+- ✅ 自动到期提醒：权益到期自动提醒
+
+---
+
+## 方式一：本地运行（最简单）
+
+### 前置条件
+- 安装 Node.js（下载地址：https://nodejs.org/）
+
+### 启动步骤
+
+1. 双击 `启动服务.bat`
+2. 浏览器访问 http://localhost:3000
+3. 使用默认账号登录：`admin / admin123`
+
+### 局网访问（让同事访问）
+
+启动后，同事可以通过您的IP地址访问：
+
+1. 按 Win+R，输入 `cmd`，输入 `ipconfig` 查看您的IP地址
+2. 告诉同事访问：`http://您的IP:3000`
+3. 例如：`http://192.168.1.100:3000`
+
+---
+
+## 方式二：部署到Render（免费云端，推荐）
+
+### 步骤
+
+1. **注册GitHub账号**
+   - 访问 https://github.com 注册账号
+
+2. **上传代码到GitHub**
+   - 在GitHub创建新仓库（如：member-management）
+   - 将本文件夹所有文件上传到仓库
+
+3. **注册Render账号**
+   - 访问 https://render.com
+   - 点击 "Sign Up" 使用GitHub账号登录
+
+4. **创建Web服务**
+   - 点击 "New" → "Web Service"
+   - 连接GitHub仓库，选择刚创建的仓库
+   - 设置如下：
+     - Name: member-management（可自定义）
+     - Environment: Node
+     - Build Command: `npm install`
+     - Start Command: `npm start`
+     - Plan: Free
+   - 点击 "Create Web Service"
+
+5. **添加持久化存储**
+   - 服务创建后，进入 "Disks" 页面
+   - 点击 "Add Disk"
+   - 设置：
+     - Name: data
+     - Mount Path: /opt/render/project/src/data
+     - Size: 1 GB
+   - 保存
+
+6. **访问系统**
+   - Render会自动分配一个域名，如：`https://member-management.onrender.com`
+   - 分享给团队成员即可使用
+
+---
+
+## 方式三：部署到 Railway（免费额度）
+
+1. 访问 https://railway.app
+2. 使用GitHub账号登录
+3. 点击 "New Project" → "Deploy from GitHub repo"
+4. 选择仓库，自动部署
+5. 设置环境变量 `PORT=3000`
+6. 获得访问地址
+
+---
+
+## 方式四：使用云服务器
+
+如果您有阿里云、腾讯云等服务器：
+
+1. 购买云服务器（最低配置即可）
+2. 安装 Node.js
+3. 上传代码
+4. 使用 PM2 守护进程：
+   ```bash
+   npm install -g pm2
+   pm2 start server.js --name member-management
+   ```
+
+---
+
+## 数据备份
+
+### 本地版本
+- 数据库文件：`data.db`
+- 定期复制该文件即可备份
+
+### 云端版本
+- Render后台可导出数据
+- 建议定期备份
+
+---
+
+## 常见问题
+
+**Q: 忘记密码怎么办？**
+A: 删除 `data.db` 文件，重新启动会初始化默认账号
+
+**Q: 如何添加新用户？**
+A: 目前需通过数据库操作，后续版本会添加用户管理界面
+
+**Q: 手机无法访问？**
+A: 确保手机和电脑在同一局域网，或使用云端部署
+
+---
+
+## 技术支持
+
+如有问题，请检查：
+1. Node.js是否正确安装
+2. 端口3000是否被占用
+3. 防火墙是否允许访问

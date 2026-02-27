@@ -1,0 +1,12 @@
+# SaaS版本 - Render部署配置
+services:
+  - type: web
+    name: member-management
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
